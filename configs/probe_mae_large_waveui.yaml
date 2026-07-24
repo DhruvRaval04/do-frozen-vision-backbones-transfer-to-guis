@@ -1,0 +1,36 @@
+# Block 8 — mae-large on WaveUI-25k 8-way element-type crops (see siglip
+# config header for why this cell replaces the Block-4 binary).
+
+experiment: probe_mae_large_waveui
+task: linear_probe
+domain: gui
+
+backbone:
+  name: mae-large
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: waveui_cls
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 50
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  standardize: true
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-22, before any run) MAE looked COMPETITIVE in Block 4 (86.5, #2) —
+  but binary icon-vs-text is nearly a texture/shape discrimination, which
+  reconstruction features handle. 8 element types need more semantic
+  abstraction, exactly what pixel-reconstruction pretraining never forces
+  (the probe-weak story: last on CIFAR-100 79.2 and Food-101 72.6). Predict
+  MAE falls back toward last place: guess 50-62, clearly below DINOv2. If MAE
+  stays competitive instead, "probe-weak" is a natural-image statement, not a
+  universal one — that would be a genuinely new finding.

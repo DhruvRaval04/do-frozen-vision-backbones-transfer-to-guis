@@ -1,0 +1,37 @@
+# Block 8 FOV ablation — convnext-large with FULL-FOV squash eval_transform
+# (see the dinov2 fullfov config header for the motivation). ConvNeXt's stock
+# timm transform trims to crop_pct 0.875 (resize-shortest-256 -> crop-224) —
+# milder than DINOv2's loss on wide crops but the same geometry family. One
+# variable changes: eval geometry. Weights/norm/res/split/probe identical.
+
+experiment: probe_convnext_large_waveui_fullfov
+task: linear_probe
+domain: gui
+
+backbone:
+  name: convnext-large-sq
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: waveui_cls
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 50
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  standardize: true
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-22, before the run) ConvNeXt gains less than DINOv2 — its crop
+  keeps 87.5% of the shortest side (same trim family but milder), and as a
+  fully-convolutional net its features are translation-equivariant, so border
+  loss hurts less than it hurts a ViT's global pooling. Guess 64-66 (from
+  63.74 cropped). Same decision rule as the dinov2 config: ~68 = tier claim
+  confounded; ~64-66 = confound bounded.

@@ -1,0 +1,35 @@
+# Block 8 — convnext-large on WaveUI-25k 8-way element-type crops (see siglip
+# config header for why this cell replaces the Block-4 binary).
+
+experiment: probe_convnext_large_waveui
+task: linear_probe
+domain: gui
+
+backbone:
+  name: convnext-large
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: waveui_cls
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 50
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  standardize: true
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-22, before any run) Supervised IN-22k classification pretraining is
+  the closest objective match to "classify this crop", and ConvNeXt's global
+  numbers have been solid everywhere (89.8 CIFAR, 90.0 Food, 86.2 Block-4).
+  Element crops are small and often text/edge-heavy — fine for a CNN's local
+  inductive bias; the pooled path (GAP over 7x7) is unaffected by the coarse
+  grid that cripples its DENSE numbers. Guess 58-68, mid-pack: above MAE,
+  at-or-below DINOv2, below SigLIP.

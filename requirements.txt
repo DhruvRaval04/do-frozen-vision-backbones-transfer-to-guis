@@ -1,0 +1,11 @@
+# torch/torchvision deliberately NOT pinned here: Kaggle images ship recent PyTorch+CUDA.
+# On a local machine install torch first: https://pytorch.org/get-started/locally/
+transformers>=4.44
+timm>=1.0
+open_clip_torch>=2.24
+datasets>=2.20
+huggingface_hub>=0.24
+numpy
+matplotlib
+einops
+pyyaml

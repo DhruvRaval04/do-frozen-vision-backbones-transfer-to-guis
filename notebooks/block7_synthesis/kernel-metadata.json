@@ -1,0 +1,17 @@
+{
+    "id": "dhruvraval04/research-b7fig",
+    "title": "research-b7fig",
+    "code_file": "block7_synthesis.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [
+        "dhruvraval04/hf-token",
+        "dhruvraval04/gh-token"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": []
+}

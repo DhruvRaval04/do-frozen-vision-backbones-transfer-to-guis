@@ -1,0 +1,28 @@
+# Block 3 — dinov2-large on food101 (global-axis probe; same pipeline as Block 2 SigLIP).
+# self-distillation (DINO+iBOT)
+
+experiment: probe_dinov2_large_food101
+task: linear_probe
+domain: natural
+
+backbone:
+  name: dinov2-large                    # key into bgs.backbones.REGISTRY
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: food101
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 20
+  batch_size: 1024
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-20, before the run) CIFAR ~80-85%, Food ~90-93%. Strong dense (iBOT), solid global but the DINOv2 linear-probe convention uses CLS+patch concat; CLS-only (ours) is a touch lower. Expect BELOW SigLIP on these (contrastive text supervision helps object/food semantics).

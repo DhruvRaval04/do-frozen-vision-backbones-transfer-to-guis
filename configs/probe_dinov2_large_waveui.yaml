@@ -1,0 +1,36 @@
+# Block 8 — dinov2-large on WaveUI-25k 8-way element-type crops (see siglip
+# config header for why this cell replaces the Block-4 binary).
+
+experiment: probe_dinov2_large_waveui
+task: linear_probe
+domain: gui
+
+backbone:
+  name: dinov2-large
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: waveui_cls
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 50
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  standardize: true
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-22, before any run) The headline question this config answers: was
+  DINOv2's Block-4 last place (86.0, statistically tied with MAE/ConvNeXt) a
+  real GUI-global weakness or an artifact of a too-easy binary task? Predict
+  the 8-way task SEPARATES the tie: DINOv2 lands clearly above MAE (its
+  natural-global dominance partially transfers — element types are still
+  visual categories) but below SigLIP. Guess 60-70. Per-class: relatively
+  stronger on shape-defined classes (icon, dropdown, tab) than text-defined
+  ones — the mirror image of SigLIP if the text-exposure account is right.

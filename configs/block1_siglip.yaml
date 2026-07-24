@@ -1,0 +1,32 @@
+# Block 1 — SigLIP adapter + patch-feature playground (roadmap Block 1).
+# Verify: PCA the patch grid to 3 components -> render as RGB over a natural image
+# AND a screenshot; both figures land in the HF artifact repo under figures/block1/.
+
+experiment: block1_siglip
+task: patch_feature_playground
+
+backbone:
+  name: siglip-so400m-384       # cache-path key (matches future REGISTRY key)
+  hf_id: google/siglip-so400m-patch14-384
+  resolution: 384
+
+# Study-wide sample-image convention (2026-07-20): the canonical pair lives in
+# src/bgs/data/samples.py — natural = committed COCO cats asset, gui =
+# lmms-lab/ScreenSpot-v2 row 0 fetched at runtime (streaming). The Wikipedia
+# asset is retired for this purpose; ScreenSpot row 0 carries a grounding
+# annotation (instruction + bbox), which the Wikipedia PNG doesn't.
+images:
+  natural: assets/natural_cats.jpg   # COCO val2017 000000039769 (the HF-docs cats)
+  gui: lmms-lab/ScreenSpot-v2[0]     # via bgs.data.samples.gui_sample()
+
+pca:
+  n_components: 3
+
+artifact_repo: draval/backbone-grounding-artifacts
+
+prediction: >
+  (written before the run, in-conversation) SigLIP patch PCA shows visible but
+  NOISY structure on both domains — blobbier than the DINOv2 paper figures,
+  because the sigmoid loss only supervised the pooled MAP-head output (H1).
+  A few high-norm outlier tokens expected (registers paper). GUI worse than
+  natural (OOD, H2 preview).

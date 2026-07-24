@@ -1,0 +1,37 @@
+# Block 8 — siglip-so400m-384 on WaveUI-25k 8-way element-type crops.
+# REPLACES the Block-4 binary cell as the global×GUI headline (ceiling effect:
+# binary majority 55.1%, n_test=265, all backbones 86-88.6%, bottom-3 tied).
+# 8 classes, majority ≈36% (link), test n in the thousands — real dynamic range.
+
+experiment: probe_siglip_so400m_384_waveui
+task: linear_probe
+domain: gui
+
+backbone:
+  name: siglip-so400m-384
+  resolution: 384
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: waveui_cls
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 50            # kept from Block 4 for protocol continuity; ~17k train
+  batch_size: 256       #   crops now, so 50 epochs converges with room to spare
+  lr: 1.0e-3
+  weight_decay: 1.0e-2  # same WD as Block 4: high-dim features on GUI crops
+  standardize: true
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-22, before any run) SigLIP stays #1 on the GUI global axis — its
+  Block-4 lead (88.6, +2pt over a tied field) was real, and 8-way element types
+  reward the same caption-borne UI/text exposure. Guess 68-78 top-1 vs ~36
+  majority. The interesting number is PER-CLASS recall: if SigLIP's edge is
+  pure text-exposure it should concentrate in text-defined classes (link, text,
+  header) and shrink or vanish on shape-defined ones (icon, dropdown, tab) —
+  if it leads those too, the advantage is broader than the text story.

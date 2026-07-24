@@ -1,0 +1,34 @@
+# Block 2, second dataset: real-resolution photos (no CIFAR upscale caveat).
+# ~5 GB download + ~100k images to cache — run as a background commit if the
+# session budget is tight; CIFAR-100 must pass its anchor check FIRST.
+
+experiment: probe_siglip_food101
+task: linear_probe
+domain: natural
+
+backbone:
+  name: siglip-so400m-384
+  resolution: 384
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: food101
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 20
+  batch_size: 1024
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-20, before the run) Top-1 92-96%. Anchors: CLIP ViT-L/14 linear
+  probe reports ~95 on Food-101, and language-supervised encoders are
+  historically strong on food (caption exposure); SigLIP zero-shot alone is
+  ~91. Expect this to land ABOVE CIFAR-100 despite more classes — real
+  resolution beats upscaled 32px thumbnails. If CIFAR passed its anchor and
+  this one is way off, suspect the Food-101 split/transform, not the backbone.

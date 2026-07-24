@@ -1,0 +1,28 @@
+# Block 3 — convnext-large on food101 (global-axis probe; same pipeline as Block 2 SigLIP).
+# supervised CNN (IN-22k)
+
+experiment: probe_convnext_large_food101
+task: linear_probe
+domain: natural
+
+backbone:
+  name: convnext-large                    # key into bgs.backbones.REGISTRY
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: food101
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 20
+  batch_size: 1024
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-20, before the run) CIFAR ~85-90%, Food ~90-94%. Supervised labels give strong global features; competitive with SigLIP on coarse classes, maybe below on fine-grained. Tests 'does SSL beat labels' + ViT-vs-CNN under different objective.

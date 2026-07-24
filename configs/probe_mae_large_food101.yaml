@@ -1,0 +1,28 @@
+# Block 3 — mae-large on food101 (global-axis probe; same pipeline as Block 2 SigLIP).
+# masked reconstruction
+
+experiment: probe_mae_large_food101
+task: linear_probe
+domain: natural
+
+backbone:
+  name: mae-large                    # key into bgs.backbones.REGISTRY
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: food101
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 20
+  batch_size: 1024
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-20, before the run) CIFAR ~55-70%, Food ~65-80% — the PROBE-WEAK result (He 2021). MAE frozen-global is poor because the encoder only served pixel reconstruction. This is the ~20pt gap below SigLIP/DINOv2 that is the whole reason MAE is in the roster (H1).

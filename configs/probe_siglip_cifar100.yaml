@@ -1,0 +1,34 @@
+# Example experiment config — one file per (backbone × task × domain × resolution).
+# Everything a run needs must come from here, never from ad-hoc notebook constants.
+
+experiment: probe_siglip_cifar100
+task: linear_probe            # linear_probe | grounding
+domain: natural               # natural | gui
+
+backbone:
+  name: siglip-so400m-384     # key into bgs.backbones.REGISTRY
+  resolution: 384
+  feature: pooled             # pooled | patches
+  layer: -1                   # -1 = final; >=0 = intermediate block (RQ4)
+
+dataset:
+  name: cifar100
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 20
+  batch_size: 1024            # cached features -> huge batches are fine
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+seeds: [0, 1, 2]              # mean±std over head seeds (heads are cheap)
+prediction: >
+  (2026-07-20, before the run) Top-1 85-90%. Anchors: CLIP ViT-L-class linear
+  probes land mid-to-high 80s on CIFAR-100 and SO400M is a stronger encoder;
+  the 32px->384 bicubic upscale drags a few points the other way. If we're
+  ~20 pts off in either direction the PIPELINE is broken (suspects in order:
+  cache/label misalignment from shuffling, wrong normalization stats, wrong
+  tensor address) — do not believe surprising numbers before re-verifying
+  the zero-shot gate still passes.

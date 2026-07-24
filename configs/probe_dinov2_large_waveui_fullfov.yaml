@@ -1,0 +1,41 @@
+# Block 8 FOV ablation — dinov2-large with FULL-FOV squash eval_transform.
+# The Block-8 result tiers ({SigLIP 68.6, MAE 68.3} > {ConvNeXt 63.7, DINOv2
+# 63.1}) split exactly on the squash-vs-crop preprocessor line: DINOv2's stock
+# transform (resize-shortest-256 -> center-crop-224) keeps only ~25% of a wide
+# link crop's width, while SigLIP/MAE squash and see 100%. Same suspicious
+# alignment that exposed the Block-5 crop bug -> measure, don't argue. This
+# config changes ONE variable: eval geometry (squash-224, no crop). Weights,
+# normalization, resolution, split, probe protocol all identical.
+
+experiment: probe_dinov2_large_waveui_fullfov
+task: linear_probe
+domain: gui
+
+backbone:
+  name: dinov2-large-sq
+  resolution: 224
+  feature: pooled
+  layer: -1
+
+dataset:
+  name: waveui_cls
+  split_train: train
+  split_eval: test
+
+head:
+  type: linear
+  epochs: 50
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  standardize: true
+
+seeds: [0, 1, 2]
+prediction: >
+  (2026-07-22, before the run) DINOv2 gains a couple of points from seeing the
+  whole element (recovering most on the wide text-bearing classes: link,
+  header, text, button) but does NOT close the 5-point tier gap — Block 6's
+  dense results already show DINOv2 weak on GUI under full-FOV squash where
+  this confound never existed. Guess 64-67 (from 63.05 cropped). If it lands
+  ~68+, the two-tier claim in OBS-17/README is FOV-confounded and must be
+  rewritten; if it stays ~63-65, the confound is bounded and the claim hardens.

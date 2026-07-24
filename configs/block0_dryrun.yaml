@@ -1,0 +1,27 @@
+# Block 0 — plumbing dry run (roadmap: "Verify (dry run of the whole loop)").
+# Proves: Kaggle GPU forward pass -> feature cache -> HF upload -> fresh-session rebuild.
+
+experiment: block0_dryrun
+task: plumbing_dryrun
+
+backbone:
+  name: siglip-so400m-384       # cache-path key (matches future REGISTRY key)
+  hf_id: google/siglip-so400m-patch14-384
+  resolution: 384
+  feature: pooled
+
+dataset:
+  name: cifar10
+  hf_id: uoft-cs/cifar10
+  split: test                   # 10k images — enough to prove the loop, cheap on quota
+
+cache:
+  batch_size: 128
+  dtype: float16
+
+artifact_repo: draval/backbone-grounding-artifacts
+
+prediction: >
+  10k CIFAR-10 images cached in roughly 5-15 min on P100 fp16. Sanity: 1-NN on the pooled
+  features (2k-sample subset) far above 10% chance — expect ~85-95%, since SigLIP pooled
+  features nearly solve CIFAR-10 linearly.
