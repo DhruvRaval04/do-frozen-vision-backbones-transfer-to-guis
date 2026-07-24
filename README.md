@@ -11,7 +11,7 @@ of the (global | dense) × (natural | GUI) matrix produce **four different hiera
 quality is a property of the *(tensor, domain)* pair, not of the checkpoint: the pretraining
 objective decides which tensor is good, and the domain decides whether it stays good.
 
-**Paper:** [*Do Frozen Vision Backbones Transfer to GUIs?* (PDF)](paper.pdf)
+**Paper:** [*Do Frozen Vision Backbones Transfer to GUIs?* (PDF)](do-frozen-vision-backbones-transfer-to-guis.pdf)
 
 ![2x2 summary](assets/summary_2x2.png)
 
@@ -277,4 +277,4 @@ assets/       figures (2×2 summary, resolution study, patch-viz sample images)
 **Author:** [Dhruv Raval](https://github.com/DhruvRaval04) · **License:** [MIT](LICENSE)
 
 If you build on this study, please link the full write-up — [*Do Frozen Vision Backbones Transfer
-to GUIs?*](paper.pdf) — or this repository.
+to GUIs?*](do-frozen-vision-backbones-transfer-to-guis.pdf) — or this repository.
